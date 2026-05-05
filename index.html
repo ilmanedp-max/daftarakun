@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daftar Akun</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: #eaf6ff;
+    color: #0b2545;
+}
+
+.container {
+    max-width: 420px;
+    margin: auto;
+    padding: 16px;
+}
+
+h1 {
+    font-size: 22px;
+    margin-bottom: 5px;
+}
+
+.subtitle {
+    color: #555;
+    margin-bottom: 15px;
+}
+
+/* CARD */
+.card {
+    border: 2px solid #4db8ff;
+    border-radius: 16px;
+    padding: 15px;
+    margin-bottom: 15px;
+    background: #ffffff;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.card.active {
+    border: 2px solid #007bff;
+    background: #f0f8ff;
+}
+
+.price-old {
+    text-decoration: line-through;
+    color: #999;
+    font-size: 14px;
+}
+
+.price-new {
+    font-size: 22px;
+    font-weight: bold;
+    color: #007bff;
+    margin-top: 5px;
+}
+
+ul {
+    padding-left: 18px;
+    margin-top: 10px;
+}
+
+ul li {
+    margin-bottom: 6px;
+}
+
+/* FORM */
+.form-group {
+    margin-bottom: 12px;
+}
+
+input {
+    width: 100%;
+    padding: 13px;
+    border-radius: 10px;
+    border: 1px solid #cce7ff;
+    background: #fff;
+    font-size: 14px;
+}
+
+/* PAYMENT */
+.payment-box {
+    border: 2px solid #4db8ff;
+    border-radius: 15px;
+    padding: 15px;
+    text-align: center;
+    background: #ffffff;
+}
+
+.payment-number {
+    font-size: 20px;
+    font-weight: bold;
+    color: #007bff;
+}
+
+/* FILE */
+.file-upload {
+    border: 2px dashed #4db8ff;
+    border-radius: 15px;
+    padding: 15px;
+    text-align: center;
+    background: #fff;
+}
+
+/* BUTTON */
+button {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 12px;
+    background: #007bff;
+    color: #fff;
+    font-size: 16px;
+    font-weight: bold;
+    margin-top: 15px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Daftar Akun</h1>
+<div class="subtitle">Pilih Paket</div>
+
+<!-- USER -->
+<div class="card" onclick="pilihPaket('USER','100000')">
+    <h3>USER</h3>
+    <div class="price-old">Rp150.000</div>
+    <div class="price-new">Rp100.000</div>
+    <ul>
+        <li>✔ Home</li>
+        <li>✔ Item</li>
+        <li>✔ Barcode</li>
+        <li>✔ LPP</li>
+    </ul>
+</div>
+
+<!-- VIP -->
+<div class="card" onclick="pilihPaket('VIP','150000')">
+    <h3>VIP</h3>
+    <div class="price-old">Rp250.000</div>
+    <div class="price-new">Rp150.000</div>
+    <ul>
+        <li>✔ Home</li>
+        <li>✔ Item</li>
+        <li>✔ Barcode</li>
+        <li>✔ LPP</li>
+        <li>✔ Variance</li>
+    </ul>
+</div>
+
+<h3>Data Akun</h3>
+
+<div class="form-group">
+    <input type="text" id="username" placeholder="Username">
+</div>
+
+<div class="form-group">
+    <input type="email" id="email" placeholder="Email">
+</div>
+
+<div class="form-group">
+    <input type="password" id="password" placeholder="Password">
+</div>
+
+<div class="form-group">
+    <input type="text" id="toko" placeholder="Kode Toko (contoh: T01)">
+</div>
+
+<h3>Metode Pembayaran</h3>
+<div class="payment-box">
+    Transfer ISAKU ke:<br>
+    <div class="payment-number">087872921421</div>
+    <small>* Kirim bukti transfer setelah pembayaran</small>
+</div>
+
+<h3>Upload Bukti Transfer</h3>
+<div class="file-upload">
+    <input type="file">
+</div>
+
+<button onclick="kirimWA()">Daftar Sekarang</button>
+
+</div>
+
+<script>
+let paket = "";
+let harga = "";
+
+function pilihPaket(nama, hrg) {
+    paket = nama;
+    harga = hrg;
+
+    document.querySelectorAll('.card').forEach(c => c.classList.remove('active'));
+    event.currentTarget.classList.add('active');
+}
+
+function kirimWA() {
+    let user = document.getElementById('username').value;
+    let email = document.getElementById('email').value;
+    let toko = document.getElementById('toko').value;
+
+    if (!paket) {
+        alert("Pilih paket dulu!");
+        return;
+    }
+
+    let pesan = 
+`📥 *PENDAFTARAN AKUN* 
+
+👤 Username: ${user}
+📧 Email: ${email}
+🏪 Kode Toko: ${toko}
+
+📦 Paket: ${paket}
+💰 Harga: Rp${harga}
+
+Saya sudah transfer, berikut bukti saya.`;
+
+    let no = "6282160940165";
+
+    window.open(`https://wa.me/${no}?text=${encodeURIComponent(pesan)}`, '_blank');
+}
+</script>
+
+</body>
+</html>
